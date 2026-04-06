@@ -149,4 +149,40 @@ select {
     align-items: flex-start;
     gap: 6px;
   }
+}/* DARK MODE */
+.dark {
+  background: #0f172a;
+  color: white;
+}
+
+.dark .card {
+  background: #1e293b;
+}
+
+.dark input,
+.dark select {
+  background: #0f172a;
+  color: white;
+  border: 1px solid #334155;
+}
+
+.dark .job {
+  background: #1e293b;
+}
+
+.dark .filter-btn {
+  background: #334155;
+  color: white;
+}
+
+.dark .filter-btn.active {
+  background: #6366f1;
+}
+
+.dark .add-btn {
+  background: #6366f1;
+}
+
+.dark .delete {
+  background: #ef4444;
 }
