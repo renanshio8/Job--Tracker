@@ -1,0 +1,111 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+}
+
+.container {
+  max-width: 500px;
+  margin: 80px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 20px;
+}
+
+/* INPUT ROW */
+input {
+  padding: 10px;
+  width: 45%;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-right: 5px;
+}
+
+select {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-right: 5px;
+}
+
+button {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* ADD BUTTON */
+button:hover {
+  opacity: 0.9;
+}
+
+/* FILTERS */
+.filters {
+  margin: 15px 0;
+}
+
+.filters button {
+  margin: 4px;
+  background: #eee;
+}
+
+.filters .active {
+  background: #4cafef;
+  color: white;
+}
+
+/* JOB LIST */
+.job-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 10px;
+  background: #fafafa;
+}
+
+/* COMPANY */
+.company {
+  flex: 1;
+  text-align: left;
+}
+
+/* STATUS BADGES */
+.status {
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.status.applied {
+  background: #ffe58f;
+}
+
+.status.interview {
+  background: #91caff;
+}
+
+.status.offer {
+  background: #b7eb8f;
+}
+
+.status.rejected {
+  background: #ffa39e;
+}
+
+/* DELETE BUTTON */
+.delete {
+  background: #ff4d4f;
+  color: white;
+  margin-left: 10px;
+}.job-card {
+  transition: all 0.2s ease;
+}
