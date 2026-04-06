@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import "./App.css";
 
@@ -7,37 +7,29 @@ type Job = {
   status: string;
 };
 
+const statusOptions = ["Applied", "Interview", "Offer", "Rejected"];
+
 function App() {
-  const [job, setJob] = useState("");
-  const [status, setStatus] = useState("Applied");
   const [jobs, setJobs] = useState<Job[]>([]);
+  const [company, setCompany] = useState("");
+  const [status, setStatus] = useState("Applied");
   const [filter, setFilter] = useState("All");
 
-  const isFirstLoad = useRef(true);
-
-  // LOAD
+  // Load
   useEffect(() => {
     const saved = localStorage.getItem("jobs");
-    if (saved) {
-      setJobs(JSON.parse(saved));
-    }
+    if (saved) setJobs(JSON.parse(saved));
   }, []);
 
-  // SAVE
+  // Save
   useEffect(() => {
-    if (isFirstLoad.current) {
-      isFirstLoad.current = false;
-      return;
-    }
     localStorage.setItem("jobs", JSON.stringify(jobs));
   }, [jobs]);
 
   const addJob = () => {
-    if (!job.trim()) return;
-
-    setJobs([...jobs, { company: job, status }]);
-    setJob("");
-    setStatus("Applied");
+    if (!company.trim()) return;
+    setJobs([...jobs, { company, status }]);
+    setCompany("");
   };
 
   const deleteJob = (index: number) => {
@@ -47,75 +39,110 @@ function App() {
   const filteredJobs =
     filter === "All"
       ? jobs
-      : jobs.filter((j) => j.status === filter);
+      : jobs.filter((job) => job.status === filter);
+
+  const getStatusClass = (status: string) => {
+    return status.toLowerCase();
+  };
 
   return (
-    <div className="container">
-      <h1>My Job Tracker 🔥</h1>
+    <motion.div
+      className="container"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+    >
+      <motion.div
+        className="card"
+        initial={{ y: 40, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.4 }}
+      >
+        <h1 className="title">Job Tracker</h1>
+<p style={{ fontSize: "14px", color: "#666", marginBottom: "15px" }}>
+  Track your applications like a pro 🚀
+</p>
 
-      <div className="input-row">
-        <input
-          value={job}
-          onChange={(e) => setJob(e.target.value)}
-          placeholder="Enter company name"
-        />
+        {/* INPUT */}
+        <div className="input-group">
+          <input
+            type="text"
+            placeholder="Enter company name"
+            value={company}
+            onChange={(e) => setCompany(e.target.value)}
+          />
 
-        <select
-          value={status}
-          onChange={(e) => setStatus(e.target.value)}
-        >
-          <option>Applied</option>
-          <option>Interview</option>
-          <option>Offer</option>
-          <option>Rejected</option>
-        </select>
+          <select value={status} onChange={(e) => setStatus(e.target.value)}>
+            {statusOptions.map((s) => (
+              <option key={s}>{s}</option>
+            ))}
+          </select>
 
-        <button onClick={addJob}>Add Job</button>
-      </div>
-
-      {/* FILTERS */}
-      <div className="filters">
-        {["All", "Applied", "Interview", "Offer", "Rejected"].map((f) => (
-          <button
-            key={f}
-            onClick={() => setFilter(f)}
-            className={filter === f ? "active" : ""}
+          <motion.button
+            className="add-btn"
+            onClick={addJob}
+            whileTap={{ scale: 0.9 }}
+            whileHover={{ scale: 1.05 }}
           >
-            {f}
-          </button>
-        ))}
-      </div>
+            Add Job
+          </motion.button>
+        </div>
 
-      {/* LIST WITH ANIMATION */}
-      <div className="list">
+        {/* FILTERS */}
+        <div className="filters">
+          {["All", ...statusOptions].map((f) => (
+            <motion.button
+              key={f}
+              className={`filter-btn ${filter === f ? "active" : ""}`}
+              onClick={() => setFilter(f)}
+              whileTap={{ scale: 0.9 }}
+              whileHover={{ scale: 1.05 }}
+            >
+              {f}
+            </motion.button>
+          ))}
+        </div>
+
+        {/* JOB LIST */}
         <AnimatePresence>
-          {filteredJobs.map((j, index) => (
+          {filteredJobs.map((job, index) => (
             <motion.div
               key={index}
-              className="job-card"
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, x: 50 }}
+              className="job"
+              initial={{ opacity: 0, x: -30 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 30 }}
               transition={{ duration: 0.3 }}
               layout
             >
-              <span className="company">{j.company}</span>
+              <span>{job.company}</span>
 
-              <span className={`status ${j.status.toLowerCase()}`}>
-                {j.status}
+              <span className={`status ${getStatusClass(job.status)}`}>
+                {job.status}
               </span>
 
-              <button
+              <motion.button
                 className="delete"
                 onClick={() => deleteJob(index)}
+                whileTap={{ scale: 0.8 }}
+                whileHover={{ scale: 1.1 }}
               >
-                ❌
-              </button>
+                ✕
+              </motion.button>
             </motion.div>
           ))}
         </AnimatePresence>
-      </div>
-    </div>
+
+        {filteredJobs.length === 0 && (
+          <motion.p
+            style={{ textAlign: "center", marginTop: "10px" }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+          >
+            No jobs yet
+          </motion.p>
+        )}
+      </motion.div>
+    </motion.div>
   );
 }
 
